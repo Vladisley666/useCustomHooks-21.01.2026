@@ -1,10 +1,15 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import UserPage from './components/UserPage';
+import UserDetailsPage from './pages/UserDetailsPage';
 
 function App() {
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: '#f0f0f0' }}>
-            <UserPage />
-        </div>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<UserPage />} />
+                <Route path="/users/:id" element={<UserDetailsPage />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
